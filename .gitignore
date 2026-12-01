@@ -1,0 +1,10 @@
+.env
+PUBLISH_GUIDE.md
+__pycache__/
+*.pyc
+.venv/
+*.aux
+*.log
+*.out
+*.bbl
+*.blg

@@ -1,0 +1,130 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{times}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{caption}
+
+\title{\textbf{Accuracy, Latency, and Token Efficiency of Prompting Strategies on Multi-Category Reasoning: An Empirical Evaluation of DeepSeek}}
+\author{Qinyao Chu\\
+\textit{Independent Researcher}\\
+\texttt{chuqinyao@qq.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Prompt engineering offers a training-free mechanism to trade inference-time compute for reasoning accuracy in large language models (LLMs). Yet practitioners frequently lack controlled, category-resolved measurements of how much accuracy each prompting strategy actually buys per unit of latency and token budget. In this study, we construct a programmatically verified 40-problem reasoning benchmark spanning four distinct cognitive domains---multi-step arithmetic, constraint-based logical deduction, algorithmic state tracking, and counterfactual cognitive-reflection traps---and evaluate four canonical prompting paradigms on the DeepSeek API (\texttt{deepseek-chat} / \texttt{deepseek-flash}; 240 total API calls, 77,246 tokens): Zero-Shot direct answering, 3-Shot direct answering, Zero-Shot Chain-of-Thought (CoT), and Self-Consistency CoT ($k=3$). Our empirical findings reveal four actionable patterns: (1) Zero-Shot CoT increases overall accuracy by $+50.0$ percentage points over Zero-Shot direct answering (97.5\% vs.\ 47.5\%, exact McNemar $p = 1.1 \times 10^{-5}$) while increasing mean latency by $2.69\times$ (0.52s to 1.40s) and token usage by $3.07\times$ (119.8 to 368.1 tokens); (2) answer-only Few-Shot demonstrations fail to improve multi-step reasoning (40.0\%, $p = 0.25$) while more than doubling token consumption (267.4 tokens); (3) Self-Consistency ($k=3$) exhibits severe diminishing returns on a strong base model, yielding zero additional accuracy (97.5\%, 39/40 unanimous agreement) at $3.19\times$ the token cost of single-pass CoT (1,175.9 tokens); and (4) error analysis uncovers a category asymmetry---direct inference already achieves 100\% on counterfactual traps but collapses on sequential state tracking (10--20\%)---alongside an ``overthinking truncation'' failure mode where CoT derives the correct answer early but exhausts its 1,024-token budget during redundant self-verification.
+\end{abstract}
+
+\section{Introduction}
+Inference-time prompting strategies such as Few-Shot in-context learning~\cite{brown2020language}, Chain-of-Thought (CoT) prompting~\cite{wei2022chain,kojima2022large}, and Self-Consistency decoding~\cite{wang2023selfconsistency} have become standard building blocks of modern large language model (LLM) applications. By eliciting intermediate reasoning tokens prior to producing a final answer, CoT-based methods convert fixed-depth forward passes into variable-length serial computation.
+
+However, additional reasoning tokens are not free. In production deployments and cost-sensitive workflows, every extra decoding step increases end-to-end latency and monetary API cost. Furthermore, recent work has noted that modern instruction-tuned models may exhibit \emph{overthinking}---spending excessive tokens verifying simple or already-solved problems~\cite{chen2024not}---while simultaneously solving certain classic reasoning traps directly without scratchpad tokens.
+
+This paper presents a compact, fully reproducible empirical study quantifying the \textbf{accuracy--latency--token Pareto frontier} across four canonical prompting strategies on DeepSeek (\texttt{deepseek-chat}, served as \texttt{deepseek-flash})~\cite{deepseek2024v3}. Specifically, we investigate three research questions:
+\begin{enumerate}
+    \item \textbf{RQ1 (Accuracy Gains):} How strongly do Few-Shot, Zero-Shot CoT, and Self-Consistency ($k=3$) improve accuracy over Zero-Shot direct answering across arithmetic, logic, algorithmic, and counterfactual reasoning?
+    \item \textbf{RQ2 (Efficiency Frontier):} Which strategies lie on the Pareto frontier of accuracy versus latency and total token consumption?
+    \item \textbf{RQ3 (Failure Modes):} What qualitative error patterns emerge when direct prompting fails---and, conversely, when CoT itself fails?
+\end{enumerate}
+
+\section{Related Work}
+Brown et al.~\cite{brown2020language} demonstrated that providing a handful of input--output demonstrations (Few-Shot prompting) substantially improves task formatting and generalization. Wei et al.~\cite{wei2022chain} showed that augmenting demonstrations with intermediate reasoning steps (Chain-of-Thought) unlocks dramatic gains on arithmetic and symbolic reasoning benchmarks such as GSM8K~\cite{cobbe2021training}, while Kojima et al.~\cite{kojima2022large} found that simply appending ``Let's think step by step'' elicits comparable reasoning in a Zero-Shot setting. Wang et al.~\cite{wang2023selfconsistency} extended CoT via Self-Consistency, sampling multiple diverse reasoning paths at non-zero temperature and taking a majority vote. More recently, Chen et al.~\cite{chen2024not} analyzed ``overthinking'' in reasoning models, showing that excessive verification loops can waste compute and even degrade bounded-budget performance. Our work complements these studies with a tightly controlled, programmatically verified multi-category evaluation that jointly measures accuracy, sequential and parallel latency, and input/output token efficiency.
+
+\section{Experimental Setup}
+
+\subsection{Programmatically Verified Reasoning Benchmark}
+To guarantee 100\% ground-truth fidelity and eliminate benchmark contamination from verbatim public datasets, we constructed a fresh suite of $N=40$ problems divided equally into four categories (10 problems each), with every ground-truth answer verified via executable Python assertions:
+\begin{itemize}
+    \item \textbf{Multi-Step Arithmetic (\texttt{AR01--AR10}):} Compounding discounts/taxes, staggered work-rate pipes, sequential marble transfers, mixture evaporation, relative-speed trains, algebraic age systems, tiered billing, constrained combinatorics, inventory profit, and modular remainders.
+    \item \textbf{Logical Deduction (\texttt{LG01--LG10}):} Five-person linear ordering, Knights \& Knaves truth-value deduction, 3-set inclusion--exclusion, single-true-label box puzzles, conference scheduling, propositional implication chains, comparative weights, round-robin tournament scoring, constraint-based house assignment, and modular calendar arithmetic.
+    \item \textbf{Algorithmic State Tracking (\texttt{AL01--AL10}):} Conditional loop execution, stack machine simulation, bitwise XOR/AND/shift arithmetic, 2D grid robot navigation, second-order recurrences, shortest path in a directed weighted graph, modular exponentiation ($3^{19} \bmod 13$), mixed-base addition, grid-path dynamic programming with obstacles, and array inversion counting.
+    \item \textbf{Counterfactual Traps (\texttt{CF01--CF10}):} Modified cognitive-reflection and classic intuition-trap problems (altered bat-and-ball pricing, tripling lily pads, scaled widget machines, snail-in-well escape, harmonic-mean round-trip speed, asymmetric percentage chains, fencepost log cutting, worst-case pigeonhole socks, couple-excluded handshakes, and race overtaking).
+\end{itemize}
+
+\subsection{Prompting Strategies and Decoding Controls}
+All experiments queried the DeepSeek Chat Completions API (\texttt{model="deepseek-chat"}, returned as \texttt{deepseek-flash}) in a single controlled run (240 total API calls):
+\begin{enumerate}
+    \item \textbf{Zero-Shot Direct (\texttt{zero\_shot}):} $T=0.0$, \texttt{max\_tokens}=32. System prompt forbids intermediate steps and requires \texttt{FINAL: <answer>}.
+    \item \textbf{Few-Shot Direct (\texttt{few\_shot}):} $T=0.0$, \texttt{max\_tokens}=32. Prepends 3 concise answer-only exemplars (one arithmetic, one logic, one algorithmic) in \texttt{FINAL: <answer>} format.
+    \item \textbf{Zero-Shot CoT (\texttt{cot}):} $T=0.0$, \texttt{max\_tokens}=1024. Appends ``Let's think step by step'' and requests \texttt{FINAL: <answer>} on the last line.
+    \item \textbf{Self-Consistency (\texttt{self\_consistency}):} $k=3$ independent CoT samples at $T=0.7$, \texttt{max\_tokens}=1024, aggregated via majority vote (ties broken deterministically by the first sample). We report both \emph{sequential} latency ($\sum_{i=1}^{3} \ell_i$) and \emph{parallel} latency ($\max_{i} \ell_i$).
+\end{enumerate}
+
+\subsection{Evaluation Metrics and Statistical Testing}
+Answers are extracted via regex matching on the final \texttt{FINAL:} marker, normalized (stripping whitespace, punctuation, and currency/unit suffixes), and scored by exact case-insensitive match. We report Wilson 95\% confidence intervals~\cite{wilson1927probable} for proportions and two-sided exact McNemar tests~\cite{mcnemar1947note} for paired strategy comparisons.
+
+\section{Results}
+
+\subsection{Overall Performance and Statistical Significance}
+Table~\ref{tab:main} summarizes accuracy, latency, and token usage across all four strategies. Zero-Shot direct answering achieves 47.5\% accuracy (19/40, 95\% CI [32.9\%, 62.5\%]) at 0.52s and 119.8 total tokens per problem. Providing three answer-only Few-Shot demonstrations fails to help, dropping accuracy slightly to 40.0\% (16/40, $p = 0.25$ vs.\ Zero-Shot) while increasing mean prompt tokens from 115 to 262.
+
+In stark contrast, enabling Zero-Shot CoT lifts overall accuracy to \textbf{97.5\%} (39/40, 95\% CI [87.1\%, 99.6\%])---a $+50.0$ percentage-point gain over Zero-Shot (exact McNemar $b=1, c=21, p = 1.1 \times 10^{-5}$) and $+57.5$ points over Few-Shot ($b=1, c=24, p = 2.0 \times 10^{-6}$). Self-Consistency ($k=3$) matches CoT at exactly 97.5\% (39/40, $p = 1.0$), with 39 of 40 problems achieving unanimous 3/3 agreement across samples and only 1 problem (\texttt{LG08}) producing a 3-way split due to token truncation.
+
+\begin{table*}[t]
+\centering
+\caption{Overall performance across $N=40$ verified reasoning problems on DeepSeek (\texttt{deepseek-flash}).}
+\label{tab:main}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Strategy} & \textbf{Acc (\%)} & \textbf{95\% CI} & \textbf{Lat. Seq (s)} & \textbf{Lat. Par (s)} & \textbf{Prompt Tok} & \textbf{Comp. Tok} & \textbf{Total Tok} \\
+\midrule
+Zero-Shot Direct & 47.5 (19/40) & [32.9, 62.5] & 0.52 & 0.52 & 115.0 & 4.8 & 119.8 \\
+Few-Shot (3-shot) & 40.0 (16/40) & [26.4, 55.4] & 0.55 & 0.55 & 261.8 & 5.6 & 267.4 \\
+\textbf{Zero-Shot CoT} & \textbf{97.5 (39/40)} & \textbf{[87.1, 99.6]} & \textbf{1.40} & \textbf{1.40} & \textbf{129.0} & \textbf{239.1} & \textbf{368.1} \\
+Self-Consistency ($k=3$) & 97.5 (39/40) & [87.1, 99.6] & 4.69 & 1.82 & 387.0 & 788.9 & 1175.9 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Category-Level Asymmetry}
+Table~\ref{tab:cat} breaks down accuracy across the four cognitive domains. A striking asymmetry emerges:
+\begin{itemize}
+    \item \textbf{Sequential State Computation Collapses Without CoT:} Zero-Shot achieves only 10\% (1/10) on Multi-Step Arithmetic and 20\% (2/10) on Algorithmic State Tracking. CoT raises both categories to \textbf{100\% (10/10)}---gains of $+90$ and $+80$ percentage points.
+    \item \textbf{Counterfactual Traps Are Already Solved Directly:} Surprisingly, Zero-Shot scores \textbf{100\% (10/10)} on Counterfactual Traps (even with modified numerical parameters), demonstrating that modern LLMs have largely internalized resistance to classic cognitive-reflection traps within single-pass forward inference.
+    \item \textbf{Logic Shows Intermediate Sensitivity:} Zero-Shot solves 60\% (6/10) of Logic problems, while CoT solves 90\% (9/10).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Category-level accuracy (\% out of 10 items per category).}
+\label{tab:cat}
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Strategy} & \textbf{Arith.} & \textbf{Logic} & \textbf{Algo.} & \textbf{Counterf.} \\
+\midrule
+Zero-Shot & 10\% & 60\% & 20\% & 100\% \\
+Few-Shot & 0\% & 50\% & 20\% & 90\% \\
+Zero-Shot CoT & 100\% & 90\% & 100\% & 100\% \\
+Self-Cons. ($k=3$) & 100\% & 90\% & 100\% & 100\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Pareto Frontier: Accuracy vs.\ Latency and Tokens}
+Only two strategies lie on the empirical Pareto frontier: \textbf{Zero-Shot Direct} (minimum latency 0.52s, minimum cost 119.8 tokens, 47.5\% accuracy) and \textbf{Zero-Shot CoT} (1.40s, 368.1 tokens, 97.5\% accuracy). Both Few-Shot Direct and Self-Consistency ($k=3$) are strictly Pareto-dominated: Few-Shot costs $2.23\times$ more tokens than Zero-Shot with lower accuracy, while Self-Consistency costs $3.19\times$ more tokens and $3.35\times$ higher sequential latency (or $1.30\times$ parallel latency) than CoT with zero accuracy improvement.
+
+\section{Qualitative Error Analysis and Discussion}
+
+\subsection{Why Answer-Only Few-Shot Underperformed}
+Inspection of the 3 problems solved by Zero-Shot but missed by Few-Shot (\texttt{AR01}, \texttt{LG09}, \texttt{CF10}) plus \texttt{AR06} reveals two mechanisms: (1) on \texttt{AR06}, Few-Shot began writing algebraic equations despite the ``no reasoning'' instruction and was truncated at \texttt{max\_tokens}=32; (2) on \texttt{AR01} and \texttt{LG09}, answer-only demonstrations anchored the model to emit a plausible-looking number or color immediately without internal verification. Thus, adding few-shot exemplars \emph{without} reasoning traces increases prompt cost without expanding computational depth.
+
+\subsection{The ``Overthinking Truncation'' Paradox on \texttt{LG08}}
+Remarkably, the sole failure of both CoT and Self-Consistency---\texttt{LG08} (a 4-team round-robin tournament scoring puzzle, ground truth $= 1$)---was answered \textbf{correctly} by both Zero-Shot and Few-Shot! Inspecting the raw completion traces explains this paradox: all four CoT/SC traces hit the exact 1,024-token completion ceiling. In fact, two of the three Self-Consistency traces had already derived the correct answer (\texttt{D = 1}) by Step 7, but continued into exhaustive case-by-case feasibility checks (``Step 10 -- D's points... Total ='') until truncated immediately before outputting \texttt{FINAL: 1}. This directly demonstrates that under finite output-token budgets, unconstrained CoT can suffer from \emph{overthinking truncation}, motivating concise-CoT prompts or adaptive token budgets.
+
+\section{Limitations and Future Work}
+Our study evaluates a single model family (\texttt{deepseek-flash}) on a 40-problem benchmark with $k=3$ for Self-Consistency. While the $+50.0$ pp CoT effect is overwhelmingly significant ($p = 1.1 \times 10^{-5}$), subtle differences between Zero-Shot and Few-Shot or between CoT and Self-Consistency on harder competition-level problems (e.g., AIME or GPQA) warrant larger sample sizes and multi-model comparisons in future work.
+
+\section{Conclusion}
+Across 240 controlled evaluations spanning four reasoning categories, we find that \textbf{Zero-Shot Chain-of-Thought} occupies the clear sweet spot on the accuracy--latency--cost Pareto frontier, boosting accuracy from 47.5\% to 97.5\% at just $2.69\times$ latency and $3.07\times$ token cost. Answer-only Few-Shot demonstrations are Pareto-dominated, and Self-Consistency ($k=3$) yields zero gain when single-pass CoT is already near ceiling. Finally, our discovery of category asymmetry and overthinking truncation highlights the value of task-aware routing: direct prompting suffices for single-step conceptual traps, whereas bounded, concise CoT is essential for multi-step arithmetic and algorithmic state tracking.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

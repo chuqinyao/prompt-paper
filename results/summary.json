@@ -1,0 +1,813 @@
+{
+  "models_returned": [
+    "deepseek-flash"
+  ],
+  "n_items": 40,
+  "n_api_calls": 240,
+  "total_tokens_all_calls": 77246,
+  "total_prompt_tokens": 35696,
+  "total_completion_tokens": 41550,
+  "sc_agreement": {
+    "3/3_unanimous": 39,
+    "1/1/1_split": 1
+  },
+  "strategies": {
+    "zero_shot": {
+      "label": "Zero-Shot",
+      "correct": 19,
+      "total": 40,
+      "accuracy": 0.475,
+      "wilson_95_ci": [
+        0.3294,
+        0.625
+      ],
+      "mean_latency_seq": 0.522,
+      "median_latency_seq": 0.497,
+      "mean_latency_par": 0.522,
+      "mean_prompt_tokens": 114.9,
+      "mean_completion_tokens": 4.8,
+      "mean_total_tokens": 119.8,
+      "acc_per_1k_tokens": 396.66,
+      "by_category": {
+        "arithmetic": {
+          "correct": 1,
+          "total": 10,
+          "accuracy": 0.1,
+          "mean_latency_seq": 0.588,
+          "mean_tokens": 117.2
+        },
+        "logic": {
+          "correct": 6,
+          "total": 10,
+          "accuracy": 0.6,
+          "mean_latency_seq": 0.529,
+          "mean_tokens": 143.7
+        },
+        "algorithmic": {
+          "correct": 2,
+          "total": 10,
+          "accuracy": 0.2,
+          "mean_latency_seq": 0.502,
+          "mean_tokens": 119.7
+        },
+        "counterfactual": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "mean_latency_seq": 0.47,
+          "mean_tokens": 98.4
+        }
+      }
+    },
+    "few_shot": {
+      "label": "Few-Shot (3-shot)",
+      "correct": 16,
+      "total": 40,
+      "accuracy": 0.4,
+      "wilson_95_ci": [
+        0.2635,
+        0.554
+      ],
+      "mean_latency_seq": 0.548,
+      "median_latency_seq": 0.507,
+      "mean_latency_par": 0.548,
+      "mean_prompt_tokens": 261.9,
+      "mean_completion_tokens": 5.5,
+      "mean_total_tokens": 267.4,
+      "acc_per_1k_tokens": 149.57,
+      "by_category": {
+        "arithmetic": {
+          "correct": 0,
+          "total": 10,
+          "accuracy": 0.0,
+          "mean_latency_seq": 0.561,
+          "mean_tokens": 266.9
+        },
+        "logic": {
+          "correct": 5,
+          "total": 10,
+          "accuracy": 0.5,
+          "mean_latency_seq": 0.516,
+          "mean_tokens": 290.7
+        },
+        "algorithmic": {
+          "correct": 2,
+          "total": 10,
+          "accuracy": 0.2,
+          "mean_latency_seq": 0.625,
+          "mean_tokens": 266.7
+        },
+        "counterfactual": {
+          "correct": 9,
+          "total": 10,
+          "accuracy": 0.9,
+          "mean_latency_seq": 0.491,
+          "mean_tokens": 245.4
+        }
+      }
+    },
+    "cot": {
+      "label": "Zero-Shot CoT",
+      "correct": 39,
+      "total": 40,
+      "accuracy": 0.975,
+      "wilson_95_ci": [
+        0.8712,
+        0.9956
+      ],
+      "mean_latency_seq": 1.397,
+      "median_latency_seq": 1.148,
+      "mean_latency_par": 1.397,
+      "mean_prompt_tokens": 128.9,
+      "mean_completion_tokens": 239.2,
+      "mean_total_tokens": 368.1,
+      "acc_per_1k_tokens": 264.87,
+      "by_category": {
+        "arithmetic": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "mean_latency_seq": 1.402,
+          "mean_tokens": 394.8
+        },
+        "logic": {
+          "correct": 9,
+          "total": 10,
+          "accuracy": 0.9,
+          "mean_latency_seq": 2.016,
+          "mean_tokens": 519.9
+        },
+        "algorithmic": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "mean_latency_seq": 1.252,
+          "mean_tokens": 356.8
+        },
+        "counterfactual": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "mean_latency_seq": 0.918,
+          "mean_tokens": 200.9
+        }
+      }
+    },
+    "self_consistency": {
+      "label": "Self-Consistency (k=3)",
+      "correct": 39,
+      "total": 40,
+      "accuracy": 0.975,
+      "wilson_95_ci": [
+        0.8712,
+        0.9956
+      ],
+      "mean_latency_seq": 4.689,
+      "median_latency_seq": 3.826,
+      "mean_latency_par": 1.82,
+      "mean_prompt_tokens": 386.7,
+      "mean_completion_tokens": 789.2,
+      "mean_total_tokens": 1175.9,
+      "acc_per_1k_tokens": 82.92,
+      "by_category": {
+        "arithmetic": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "mean_latency_seq": 4.884,
+          "mean_tokens": 1286.5
+        },
+        "logic": {
+          "correct": 9,
+          "total": 10,
+          "accuracy": 0.9,
+          "mean_latency_seq": 6.604,
+          "mean_tokens": 1617.4
+        },
+        "algorithmic": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "mean_latency_seq": 4.408,
+          "mean_tokens": 1170.8
+        },
+        "counterfactual": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "mean_latency_seq": 2.86,
+          "mean_tokens": 628.8
+        }
+      }
+    }
+  },
+  "mcnemar_tests": {
+    "zero_shot_vs_few_shot": {
+      "s1_only_correct": 3,
+      "s2_only_correct": 0,
+      "p_value": 0.25
+    },
+    "zero_shot_vs_cot": {
+      "s1_only_correct": 1,
+      "s2_only_correct": 21,
+      "p_value": 1.1e-05
+    },
+    "zero_shot_vs_self_consistency": {
+      "s1_only_correct": 1,
+      "s2_only_correct": 21,
+      "p_value": 1.1e-05
+    },
+    "few_shot_vs_cot": {
+      "s1_only_correct": 1,
+      "s2_only_correct": 24,
+      "p_value": 2e-06
+    },
+    "few_shot_vs_self_consistency": {
+      "s1_only_correct": 1,
+      "s2_only_correct": 24,
+      "p_value": 2e-06
+    },
+    "cot_vs_self_consistency": {
+      "s1_only_correct": 0,
+      "s2_only_correct": 0,
+      "p_value": 1.0
+    }
+  },
+  "error_cases": [
+    {
+      "id": "AR01",
+      "category": "arithmetic",
+      "ground_truth": "672",
+      "results": {
+        "zero_shot": {
+          "pred": "672",
+          "correct": true
+        },
+        "few_shot": {
+          "pred": "714",
+          "correct": false
+        },
+        "cot": {
+          "pred": "672",
+          "correct": true
+        },
+        "self_consistency": {
+          "pred": "672",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "AR02",
+      "category": "arithmetic",
+      "ground_truth": "495",
+      "results": {
+        "zero_shot": {
+          "pred": "900",
+          "correct": false
+        },
+        "few_shot": {
+          "pred": "540",
+          "correct": false
+        },
+        "cot": {
+          "pred": "495",
+          "correct": true
+        },
+        "self_consistency": {
+          "pred": "495",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "AR03",
+      "category": "arithmetic",
+      "ground_truth": "72",
+      "results": {
+        "zero_shot": {
+          "pred": "40",
+          "correct": false
+        },
+        "few_shot": {
+          "pred": "20",
+          "correct": false
+        },
+        "cot": {
+          "pred": "72",
+          "correct": true
+        },
+        "self_consistency": {
+          "pred": "72",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "AR04",
+      "category": "arithmetic",
+      "ground_truth": "35",
+      "results": {
+        "zero_shot": {
+          "pred": "26",
+          "correct": false
+        },
+        "few_shot": {
+          "pred": "26",
+          "correct": false
+        },
+        "cot": {
+          "pred": "35",
+          "correct": true
+        },
+        "self_consistency": {
+          "pred": "35",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "AR05",
+      "category": "arithmetic",
+      "ground_truth": "270",
+      "results": {
+        "zero_shot": {
+          "pred": "252",
+          "correct": false
+        },
+        "few_shot": {
+          "pred": "252",
+          "correct": false
+        },
+        "cot": {
+          "pred": "270",
+          "correct": true
+        },
+        "self_consistency": {
+          "pred": "270",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "AR06",
+      "category": "arithmetic",
+      "ground_truth": "32",
+      "results": {
+        "zero_shot": {
+          "pred": "26",
+          "correct": false
+        },
+        "few_shot": {
+          "pred": "Six years from",
+          "correct": false
+        },
+        "cot": {
+          "pred": "32",
+          "correct": true
+        },
+        "self_consistency": {
+          "pred": "32",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "AR07",
+      "category": "arithmetic",
+      "ground_truth": "69",
+      "results": {
+        "zero_shot": {
+          "pred": "67",
+          "correct": false
+        },
+        "few_shot": {
+          "pred": "55",
+          "correct": false
+        },
+        "cot": {
+          "pred": "69",
+          "correct": true
+        },
+        "self_consistency": {
+          "pred": "69",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "AR08",
+      "category": "arithmetic",
+      "ground_truth": "100",
+      "results": {
+        "zero_shot": {
+          "pred": "105",
+          "correct": false
+        },
+        "few_shot": {
+          "pred": "81",
+          "correct": false
+        },
+        "cot": {
+          "pred": "100",
+          "correct": true
+        },
+        "self_consistency": {
+          "pred": "100",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "AR09",
+      "category": "arithmetic",
+      "ground_truth": "420",
+      "results": {
+        "zero_shot": {
+          "pred": "470",
+          "correct": false
+        },
+        "few_shot": {
+          "pred": "380",
+          "correct": false
+        },
+        "cot": {
+          "pred": "420",
+          "correct": true
+        },
+        "self_consistency": {
+          "pred": "420",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "AR10",
+      "category": "arithmetic",
+      "ground_truth": "107",
+      "results": {
+        "zero_shot": {
+          "pred": "47",
+          "correct": false
+        },
+        "few_shot": {
+          "pred": "47",
+          "correct": false
+        },
+        "cot": {
+          "pred": "107",
+          "correct": true
+        },
+        "self_consistency": {
+          "pred": "107",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "LG01",
+      "category": "logic",
+      "ground_truth": "A",
+      "results": {
+        "zero_shot": {
+          "pred": "B",
+          "correct": false
+        },
+        "few_shot": {
+          "pred": "E",
+          "correct": false
+        },
+        "cot": {
+          "pred": "A",
+          "correct": true
+        },
+        "self_consistency": {
+          "pred": "A",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "LG02",
+      "category": "logic",
+      "ground_truth": "R",
+      "results": {
+        "zero_shot": {
+          "pred": "Q",
+          "correct": false
+        },
+        "few_shot": {
+          "pred": "Q",
+          "correct": false
+        },
+        "cot": {
+          "pred": "R",
+          "correct": true
+        },
+        "self_consistency": {
+          "pred": "R",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "LG03",
+      "category": "logic",
+      "ground_truth": "63",
+      "results": {
+        "zero_shot": {
+          "pred": "56",
+          "correct": false
+        },
+        "few_shot": {
+          "pred": "52",
+          "correct": false
+        },
+        "cot": {
+          "pred": "63",
+          "correct": true
+        },
+        "self_consistency": {
+          "pred": "63",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "LG08",
+      "category": "logic",
+      "ground_truth": "1",
+      "results": {
+        "zero_shot": {
+          "pred": "1",
+          "correct": true
+        },
+        "few_shot": {
+          "pred": "1",
+          "correct": true
+        },
+        "cot": {
+          "pred": "Step 10",
+          "correct": false
+        },
+        "self_consistency": {
+          "pred": "Then B lost to C (0 pts). B has 5 total from 2 matches (vs A, D) \u2192 needs 5 from 2 games. Possible? 5 = 3+1+... Wait only 2 games: max 6. 5 possible? Yes: 1 win + 1 draw = 4, no. 2 wins = 6, no. Wait 5",
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "LG09",
+      "category": "logic",
+      "ground_truth": "Yellow",
+      "results": {
+        "zero_shot": {
+          "pred": "Yellow",
+          "correct": true
+        },
+        "few_shot": {
+          "pred": "Green",
+          "correct": false
+        },
+        "cot": {
+          "pred": "Yellow",
+          "correct": true
+        },
+        "self_consistency": {
+          "pred": "Yellow",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "LG10",
+      "category": "logic",
+      "ground_truth": "Tuesday",
+      "results": {
+        "zero_shot": {
+          "pred": "Monday",
+          "correct": false
+        },
+        "few_shot": {
+          "pred": "Monday",
+          "correct": false
+        },
+        "cot": {
+          "pred": "Tuesday",
+          "correct": true
+        },
+        "self_consistency": {
+          "pred": "Tuesday",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "AL01",
+      "category": "algorithmic",
+      "ground_truth": "46",
+      "results": {
+        "zero_shot": {
+          "pred": "31",
+          "correct": false
+        },
+        "few_shot": {
+          "pred": "30",
+          "correct": false
+        },
+        "cot": {
+          "pred": "46",
+          "correct": true
+        },
+        "self_consistency": {
+          "pred": "46",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "AL02",
+      "category": "algorithmic",
+      "ground_truth": "34",
+      "results": {
+        "zero_shot": {
+          "pred": "15",
+          "correct": false
+        },
+        "few_shot": {
+          "pred": "0",
+          "correct": false
+        },
+        "cot": {
+          "pred": "34",
+          "correct": true
+        },
+        "self_consistency": {
+          "pred": "34",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "AL03",
+      "category": "algorithmic",
+      "ground_truth": "207",
+      "results": {
+        "zero_shot": {
+          "pred": "209",
+          "correct": false
+        },
+        "few_shot": {
+          "pred": "191",
+          "correct": false
+        },
+        "cot": {
+          "pred": "207",
+          "correct": true
+        },
+        "self_consistency": {
+          "pred": "207",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "AL04",
+      "category": "algorithmic",
+      "ground_truth": "13",
+      "results": {
+        "zero_shot": {
+          "pred": "5",
+          "correct": false
+        },
+        "few_shot": {
+          "pred": "5",
+          "correct": false
+        },
+        "cot": {
+          "pred": "13",
+          "correct": true
+        },
+        "self_consistency": {
+          "pred": "13",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "AL05",
+      "category": "algorithmic",
+      "ground_truth": "86",
+      "results": {
+        "zero_shot": {
+          "pred": "93",
+          "correct": false
+        },
+        "few_shot": {
+          "pred": "44",
+          "correct": false
+        },
+        "cot": {
+          "pred": "86",
+          "correct": true
+        },
+        "self_consistency": {
+          "pred": "86",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "AL07",
+      "category": "algorithmic",
+      "ground_truth": "3",
+      "results": {
+        "zero_shot": {
+          "pred": "9",
+          "correct": false
+        },
+        "few_shot": {
+          "pred": "9",
+          "correct": false
+        },
+        "cot": {
+          "pred": "3",
+          "correct": true
+        },
+        "self_consistency": {
+          "pred": "3",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "AL09",
+      "category": "algorithmic",
+      "ground_truth": "11",
+      "results": {
+        "zero_shot": {
+          "pred": "18",
+          "correct": false
+        },
+        "few_shot": {
+          "pred": "18",
+          "correct": false
+        },
+        "cot": {
+          "pred": "11",
+          "correct": true
+        },
+        "self_consistency": {
+          "pred": "11",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "AL10",
+      "category": "algorithmic",
+      "ground_truth": "9",
+      "results": {
+        "zero_shot": {
+          "pred": "8",
+          "correct": false
+        },
+        "few_shot": {
+          "pred": "8",
+          "correct": false
+        },
+        "cot": {
+          "pred": "9",
+          "correct": true
+        },
+        "self_consistency": {
+          "pred": "9",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "CF10",
+      "category": "counterfactual",
+      "ground_truth": "4",
+      "results": {
+        "zero_shot": {
+          "pred": "4",
+          "correct": true
+        },
+        "few_shot": {
+          "pred": "3",
+          "correct": false
+        },
+        "cot": {
+          "pred": "4",
+          "correct": true
+        },
+        "self_consistency": {
+          "pred": "4",
+          "correct": true
+        }
+      }
+    }
+  ]
+}

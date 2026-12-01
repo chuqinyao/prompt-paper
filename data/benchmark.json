@@ -1,0 +1,242 @@
+[
+  {
+    "id": "AR01",
+    "category": "arithmetic",
+    "question": "A jacket originally costs $320. During a sale, its price is reduced by 25%. After that discount, a $40 store coupon is subtracted from the discounted price. Finally, a 12% sales tax is applied to the remaining amount. What is the total cost in dollars for buying 3 identical jackets under these exact terms? Give only the integer number.",
+    "answer": "672"
+  },
+  {
+    "id": "AR02",
+    "category": "arithmetic",
+    "question": "Pipe A can fill an empty tank in 12 hours, Pipe B can fill it in 18 hours, and Drain C can empty a full tank in 36 hours. Pipes A and B are opened together into an empty tank for 3 hours while Drain C is closed. After 3 hours, Drain C is also opened while A and B remain open. How many total minutes from the very start does it take to fill the tank completely? Give only the integer number.",
+    "answer": "495"
+  },
+  {
+    "id": "AR03",
+    "category": "arithmetic",
+    "question": "Alice, Bob, and Carol start with 120, 80, and 100 marbles respectively. First, Alice gives 1/4 of her marbles to Bob. Next, Bob gives 2/5 of his new total to Carol. Finally, Carol gives 1/3 of her new total to Alice. At the end, how many more marbles does Alice have than Bob? Give only the integer number.",
+    "answer": "72"
+  },
+  {
+    "id": "AR04",
+    "category": "arithmetic",
+    "question": "A chemist mixes 40 liters of a 15% salt solution with 60 liters of a 40% salt solution. Then, 25 liters of pure water are evaporated from the mixture. Finally, 25 liters of a 20% salt solution are added. What is the final salt concentration as a whole-number percentage (without the % sign)?",
+    "answer": "35"
+  },
+  {
+    "id": "AR05",
+    "category": "arithmetic",
+    "question": "Stations P and Q are 540 km apart. Train A departs Station P toward Q at 08:00 traveling at 60 km/h. Train B departs Station Q toward P at 09:30 traveling at 90 km/h. How many kilometers from Station P are the two trains when they meet? Give only the integer number.",
+    "answer": "270"
+  },
+  {
+    "id": "AR06",
+    "category": "arithmetic",
+    "question": "Today, Maya is 4 years older than three times Sam's age. Six years from now, Maya will be 7 years older than twice Sam's age at that time. What was the sum of Maya's and Sam's ages 4 years ago? Give only the integer number.",
+    "answer": "32"
+  },
+  {
+    "id": "AR07",
+    "category": "arithmetic",
+    "question": "A utility company charges $0.12 per kWh for the first 100 kWh, $0.18 per kWh for the next 150 kWh (from 101 to 250 kWh), and $0.25 per kWh for all usage above 250 kWh. If a household uses 370 kWh in a month, what is its total bill in dollars? Give only the integer number.",
+    "answer": "69"
+  },
+  {
+    "id": "AR08",
+    "category": "arithmetic",
+    "question": "A team of 4 people is to be selected from 5 engineers and 4 designers. The team must include at least 2 engineers and at least 1 designer. How many different valid teams can be formed? Give only the integer number.",
+    "answer": "100"
+  },
+  {
+    "id": "AR09",
+    "category": "arithmetic",
+    "question": "A bookstore buys 80 hardcover books at $15 each. It sells 50 of them at $24 each, 20 of them at $18 each, and 6 of them at a clearance price of $10 each. The remaining 4 books are water-damaged and discarded for $0. What is the bookstore's net profit in dollars? Give only the integer number.",
+    "answer": "420"
+  },
+  {
+    "id": "AR10",
+    "category": "arithmetic",
+    "question": "Find the smallest integer strictly greater than 50 that leaves a remainder of 3 when divided by 4, a remainder of 2 when divided by 5, and a remainder of 5 when divided by 6. Give only the integer number.",
+    "answer": "107"
+  },
+  {
+    "id": "LG01",
+    "category": "logic",
+    "question": "Five people\u2014Alice (A), Ben (B), Clara (C), David (D), and Eva (E)\u2014stand in a line from position 1 (left) to position 5 (right). 1) A stands immediately to the left of B. 2) C is at position 5. 3) E is not at either end (not position 1 or 5). 4) There is exactly one person standing between D and A, with D to the left of A. Who is standing in the middle (position 3)? Answer with a single capital letter (A, B, C, D, or E).",
+    "answer": "A"
+  },
+  {
+    "id": "LG02",
+    "category": "logic",
+    "question": "On an island, every inhabitant is either a Knight (who always tells the truth) or a Knave (who always lies). Three inhabitants\u2014P, Q, and R\u2014make the following statements: P says: 'Q is a Knight.' Q says: 'P and R are of the same type.' R says: 'Exactly one of us three is a Knight.' Which single inhabitant is a Knight? Answer with a single capital letter (P, Q, or R).",
+    "answer": "R"
+  },
+  {
+    "id": "LG03",
+    "category": "logic",
+    "question": "In a class of 100 computer science students, 52 know Python, 45 know Java, and 38 know C++. Moreover, 18 know both Python and Java, 15 know both Python and C++, 12 know both Java and C++, and 6 know all three languages. How many students know EXACTLY ONE of these three languages? Give only the integer number.",
+    "answer": "63"
+  },
+  {
+    "id": "LG04",
+    "category": "logic",
+    "question": "Gold is hidden inside exactly one of four boxes numbered 1, 2, 3, and 4. Each box has a label: Box 1: 'The gold is in Box 2.' Box 2: 'The gold is not in Box 4.' Box 3: 'The gold is not in Box 3.' Box 4: 'Box 2's label is false.' If EXACTLY ONE of the four labels is true, which box contains the gold? Give only the integer (1, 2, 3, or 4).",
+    "answer": "3"
+  },
+  {
+    "id": "LG05",
+    "category": "logic",
+    "question": "Five talks\u2014M, N, O, P, and Q\u2014are scheduled one per day from Monday (day 1) to Friday (day 5). 1) Q is on Tuesday (day 2). 2) O is scheduled the day immediately after P. 3) M is scheduled earlier in the week than N. 4) N is not on Friday. 5) P is scheduled later in the week than Q. Which talk is scheduled on Friday? Answer with a single capital letter (M, N, O, P, or Q).",
+    "answer": "O"
+  },
+  {
+    "id": "LG06",
+    "category": "logic",
+    "question": "Suppose five boolean variables A, B, C, D, and E satisfy all of the following rules: 1) If A is true, then B is true. 2) If B is true, then C is false. 3) If D is true, then C is true. 4) If E is false, then D is true. 5) A is true. How many of the five variables (A, B, C, D, E) are true? Give only the integer number.",
+    "answer": "3"
+  },
+  {
+    "id": "LG07",
+    "category": "logic",
+    "question": "Five gems\u2014Ruby (R), Sapphire (S), Topaz (T), Opal (O), and Jade (J)\u2014all have different weights. 1) Ruby is heavier than Sapphire, but lighter than Jade. 2) Opal is heavier than Topaz. 3) Sapphire is heavier than Opal. Which gem is the second lightest? Answer with a single capital letter (R, S, T, O, or J).",
+    "answer": "O"
+  },
+  {
+    "id": "LG08",
+    "category": "logic",
+    "question": "Four teams (A, B, C, and D) play a single round-robin tournament where every pair of teams plays once. A win earns 3 points, a draw earns 1 point, and a loss earns 0 points. At the end of the tournament, Team A has 7 points, Team B has 5 points, Team C has 3 points, and Team C had no draws. How many points does Team D have? Give only the integer number.",
+    "answer": "1"
+  },
+  {
+    "id": "LG09",
+    "category": "logic",
+    "question": "Four friends\u2014K, L, M, and N\u2014each live in a different colored house: Red, Blue, Green, or Yellow. 1) K does not live in the Red or Blue house. 2) L lives in neither the Green nor the Yellow house. 3) M lives in the Blue house. 4) N does not live in the Green house. What color house does N live in? Answer with one word (Red, Blue, Green, or Yellow).",
+    "answer": "Yellow"
+  },
+  {
+    "id": "LG10",
+    "category": "logic",
+    "question": "If the day after tomorrow is 3 days before Thursday, what day of the week was 10 days before yesterday? Answer with a single capitalized weekday name (e.g., Monday).",
+    "answer": "Tuesday"
+  },
+  {
+    "id": "AL01",
+    "category": "algorithmic",
+    "question": "Start with x = 1. For i = 1, 2, 3, 4, 5, 6, 7, 8 in order, apply the FIRST matching rule: - If i is divisible by 3, replace x with (2 * x - 1). - Else if i is even, replace x with (x + i). - Else, replace x with (x + 3). What is the final value of x after i = 8? Give only the integer number.",
+    "answer": "46"
+  },
+  {
+    "id": "AL02",
+    "category": "algorithmic",
+    "question": "Start with an empty stack. Execute these operations in order: PUSH 4, PUSH 7, PUSH 2, POP, PUSH 5, ADD, PUSH 3, MUL, PUSH 6, SUB. Here, POP removes the top element; ADD pops the top two elements (top = a, second = b) and pushes (b + a); MUL pops a then b and pushes (b * a); SUB pops a then b and pushes (b - a). What is the sum of all numbers remaining in the stack at the end? Give only the integer number.",
+    "answer": "34"
+  },
+  {
+    "id": "AL03",
+    "category": "algorithmic",
+    "question": "Compute the integer value of ((45 XOR 27) << 2) - (45 AND 27), where XOR and AND are bitwise operators and << 2 is a left bit shift by 2 positions. Give only the integer number.",
+    "answer": "207"
+  },
+  {
+    "id": "AL04",
+    "category": "algorithmic",
+    "question": "A robot starts at (0, 0) on a 2D grid facing North. It executes the following commands in order: move forward 3, turn right 90 degrees, move forward 2, turn right 90 degrees, move forward 1, turn left 90 degrees, move forward 4, turn left 90 degrees, move forward 5. What is the robot's final Manhattan distance (|x| + |y|) from the origin (0, 0)? Give only the integer number.",
+    "answer": "13"
+  },
+  {
+    "id": "AL05",
+    "category": "algorithmic",
+    "question": "A sequence is defined by f(0) = 2, f(1) = 3, and f(n) = 2*f(n-1) - f(n-2) + n for all n >= 2. What is the value of f(7)? Give only the integer number.",
+    "answer": "86"
+  },
+  {
+    "id": "AL06",
+    "category": "algorithmic",
+    "question": "In a directed weighted graph with edges: S->A (4), S->B (2), B->A (1), B->D (7), A->C (3), A->D (5), C->D (1), C->T (4), D->T (2). What is the length of the shortest path from S to T? Give only the integer number.",
+    "answer": "9"
+  },
+  {
+    "id": "AL07",
+    "category": "algorithmic",
+    "question": "What is the remainder when 3^19 (3 raised to the 19th power) is divided by 13? Give only the integer number.",
+    "answer": "3"
+  },
+  {
+    "id": "AL08",
+    "category": "algorithmic",
+    "question": "Add the binary number 101101 (base 2) and the base-5 number 234 (base 5). Express the sum in standard decimal (base 10). Give only the integer number.",
+    "answer": "114"
+  },
+  {
+    "id": "AL09",
+    "category": "algorithmic",
+    "question": "How many shortest paths are there from (0, 0) to (3, 3) on an integer grid, moving only 1 unit Right (+1, 0) or 1 unit Up (0, +1) at each step, if the point (1, 2) is blocked and cannot be visited? Give only the integer number.",
+    "answer": "11"
+  },
+  {
+    "id": "AL10",
+    "category": "algorithmic",
+    "question": "Consider the array [5, 2, 6, 1, 4, 3]. How many inversions (pairs of indices i < j such that arr[i] > arr[j]) does this array contain? Give only the integer number.",
+    "answer": "9"
+  },
+  {
+    "id": "CF01",
+    "category": "counterfactual",
+    "question": "A notebook and a pen together cost $3.40. The notebook costs $2.80 more than the pen. How many cents does the pen cost? Give only the integer number.",
+    "answer": "30"
+  },
+  {
+    "id": "CF02",
+    "category": "counterfactual",
+    "question": "In a lake, a patch of lily pads TRIPLES in area every day (not doubles). If it takes 20 days for the patch to cover the entire lake, how many days did it take to cover 1/9 of the lake? Give only the integer number.",
+    "answer": "18"
+  },
+  {
+    "id": "CF03",
+    "category": "counterfactual",
+    "question": "If 6 identical machines take 6 minutes to produce 6 widgets in total, how many minutes would it take 12 of those machines to produce 36 widgets? Give only the integer number.",
+    "answer": "18"
+  },
+  {
+    "id": "CF04",
+    "category": "counterfactual",
+    "question": "A snail is at the bottom of a 23-meter-deep well. Each day it climbs up 5 meters, and each night it slips back down 3 meters. On which day does the snail first reach the top of the well? Give only the integer number.",
+    "answer": "10"
+  },
+  {
+    "id": "CF05",
+    "category": "counterfactual",
+    "question": "A cyclist rides 60 km uphill at a constant speed of 30 km/h, and immediately rides back down the same 60 km route at a constant speed of 60 km/h. What is the cyclist's average speed for the entire round trip in km/h? Give only the integer number.",
+    "answer": "40"
+  },
+  {
+    "id": "CF06",
+    "category": "counterfactual",
+    "question": "A stock starts at $200. In Week 1 it rises by 50%. In Week 2 it falls by 40%. In Week 3 it rises by 10%. What is the stock's price in dollars at the end of Week 3? Give only the integer number.",
+    "answer": "198"
+  },
+  {
+    "id": "CF07",
+    "category": "counterfactual",
+    "question": "A carpenter takes 12 minutes to saw a wooden log into 4 equal pieces (making one straight cut at a time). At the same cutting speed, how many minutes will it take to saw an identical log into 7 equal pieces? Give only the integer number.",
+    "answer": "24"
+  },
+  {
+    "id": "CF08",
+    "category": "counterfactual",
+    "question": "A dark drawer contains 10 red, 8 blue, 6 green, and 4 yellow socks. What is the minimum number of socks you must pull out without looking to guarantee that you have at least 3 socks of the same color? Give only the integer number.",
+    "answer": "9"
+  },
+  {
+    "id": "CF09",
+    "category": "counterfactual",
+    "question": "Four married couples (8 people total) attend a dinner party. Every person shakes hands once with every other person EXCEPT their own spouse. How many total handshakes occur? Give only the integer number.",
+    "answer": "24"
+  },
+  {
+    "id": "CF10",
+    "category": "counterfactual",
+    "question": "In a 20-person marathon, you overtake the runner who is currently in 3rd place. A minute later, two runners pass you. Finally, right before the finish line, you overtake the runner immediately ahead of you. What place do you finish in? Give only the integer number.",
+    "answer": "4"
+  }
+]
